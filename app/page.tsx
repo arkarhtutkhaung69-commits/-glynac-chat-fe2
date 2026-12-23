@@ -556,7 +556,8 @@ export default function HomePage() {
 
           {visibleMessages.map((msg, idx) => (
             <div
-              key={msg.id}
+              key={`${msg.id}-${idx}`}
+
               className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
@@ -572,7 +573,7 @@ export default function HomePage() {
                       <span
                         key={file.id}
                         className="inline-flex items-center gap-1 rounded-md bg-black/25 px-2 py-1 text-xs"
-                      >
+                    >
                         <FileText className="h-3.5 w-3.5" />
                         {file.name} ({file.size})
                       </span>
